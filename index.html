@@ -5,13 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <style>
     body { margin: 0; padding: 0; font-family: sans-serif; background: transparent; }
+    #discussion-label {
+      font-size: 0.85em;
+      color: #57606a;
+      margin-bottom: 0.75em;
+      padding-bottom: 0.4em;
+      border-bottom: 1px solid #d0d7de;
+    }
   </style>
 </head>
 <body>
+  <div id="discussion-label"></div>
   <div id="comments"></div>
   <script>
     const params = new URLSearchParams(window.location.search);
     const tiddler = params.get('tiddler') || 'Espace commentaire';
+
+    document.getElementById('discussion-label').textContent = 'Fil de discussion : ' + tiddler;
 
     const script = document.createElement('script');
     script.src = 'https://giscus.app/client.js';

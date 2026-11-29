@@ -18,21 +18,33 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding-bottom: 8px;
+      padding: 8px 10px;
       margin-bottom: 10px;
-      border-bottom: 1px solid #d8dee4;
+      background: #f6f8fa;
+      border: 1px solid #d8dee4;
+      border-radius: 6px;
       font-size: 13px;
     }
     .article-title {
       font-weight: 600;
-      color: #57606a;
+      color: #1f2328;
     }
     .top-bar a {
-      color: #0969da;
+      display: inline-block;
+      padding: 4px 10px;
+      background: #0969da;
+      color: #ffffff;
+      border-radius: 6px;
       text-decoration: none;
+      font-weight: 500;
     }
     .top-bar a:hover {
-      text-decoration: underline;
+      background: #0550ae;
+    }
+    .hint {
+      font-size: 12px;
+      color: #57606a;
+      margin-bottom: 8px;
     }
     .utterances {
       max-width: 100% !important;
@@ -45,8 +57,11 @@
   <div class="top-bar">
     <span class="article-title" id="article-label">Commentaires</span>
     <a id="standalone-link" href="#" target="_blank" rel="noopener noreferrer">
-      Ouvrir / Se connecter dans un nouvel onglet ↗
+      Écrire / Se connecter dans un nouvel onglet ↗
     </a>
+  </div>
+  <div class="hint">
+    Lecture directe dans l'article. Si le bouton « Sign in with GitHub » en bas ne répond pas ici, utilisez le lien ci-dessus puis rechargez l'article.
   </div>
 
   <div id="comments-container"></div>

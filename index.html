@@ -12,81 +12,37 @@
       background: transparent;
       color: #1f2328;
     }
-    .top-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 10px;
-      margin-bottom: 10px;
-      background: #f6f8fa;
-      border: 1px solid #d8dee4;
-      border-radius: 6px;
-      font-size: 13px;
-    }
-    .article-title {
-      font-weight: 600;
-      color: #1f2328;
-    }
-    .top-bar a {
-      display: inline-block;
-      padding: 4px 10px;
-      background: #0969da;
-      color: #ffffff;
-      border-radius: 6px;
-      text-decoration: none;
-      font-weight: 500;
-    }
-    .top-bar a:hover {
-      background: #0550ae;
-    }
-    .hint {
-      font-size: 12px;
-      color: #57606a;
-      margin-bottom: 8px;
-    }
-    .utterances {
-      max-width: 100% !important;
-      margin-left: 0 !important;
-      margin-right: 0 !important;
+    .giscus, .giscus-frame {
+      width: 100%;
     }
   </style>
 </head>
 <body>
-  <div class="top-bar">
-    <span class="article-title" id="article-label">Commentaires</span>
-    <a id="standalone-link" href="#" target="_blank" rel="noopener noreferrer">
-      Écrire / Se connecter dans un nouvel onglet ↗
-    </a>
-  </div>
-  <div class="hint">
-    Lecture directe dans l'article. Si le bouton « Sign in with GitHub » en bas ne répond pas ici, utilisez le lien ci-dessus puis rechargez l'article.
-  </div>
-
-  <div id="comments-container"></div>
+  <div id="giscus-container"></div>
 
   <script>
     const params = new URLSearchParams(window.location.search);
     const tiddlerTitle = params.get("tiddler") || "Article sans titre";
 
-    document.getElementById("article-label").textContent = "Commentaires — " + tiddlerTitle;
-
-    const standaloneUrl =
-      "https://valou-on-her-board.github.io/Lafriche-Valouonherboard-commentaires/?tiddler=" +
-      encodeURIComponent(tiddlerTitle);
-    document.getElementById("standalone-link").href = standaloneUrl;
-
     const script = document.createElement("script");
-    script.src = "https://utteranc.es/client.js";
-    script.setAttribute("repo", "Valou-on-her-board/Lafriche-Valouonherboard-commentaires");
-    script.setAttribute("issue-term", tiddlerTitle);
-    script.setAttribute("label", "commentaire");
-    script.setAttribute("theme", "github-light");
+    script.src = "https://giscus.app/client.js";
+    script.setAttribute("data-repo", "Valou-on-her-board/Lafriche-Valouonherboard-commentaires");
+    // Remplacez DATA_REPO_ID et DATA_CATEGORY_ID par les valeurs générées sur giscus.app
+    script.setAttribute("data-repo-id", "VOTRE_REPO_ID");
+    script.setAttribute("data-category", "Announcements");
+    script.setAttribute("data-category-id", "VOTRE_CATEGORY_ID");
+    script.setAttribute("data-mapping", "specific");
+    script.setAttribute("data-term", tiddlerTitle);
+    script.setAttribute("data-strict", "0");
+    script.setAttribute("data-reactions-enabled", "1");
+    script.setAttribute("data-emit-metadata", "0");
+    script.setAttribute("data-input-position", "top");
+    script.setAttribute("data-theme", "light");
+    script.setAttribute("data-lang", "fr");
     script.setAttribute("crossorigin", "anonymous");
     script.async = true;
 
-    document.getElementById("comments-container").appendChild(script);
+    document.getElementById("giscus-container").appendChild(script);
   </script>
 </body>
 </html>

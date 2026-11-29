@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Commentaires — La Friche</title>
+
   <style>
     body {
       margin: 0;
@@ -12,37 +13,61 @@
       background: transparent;
       color: #1f2328;
     }
-    .giscus, .giscus-frame {
+
+    .giscus,
+    .giscus-frame {
       width: 100%;
     }
   </style>
 </head>
+
 <body>
+
   <div id="giscus-container"></div>
 
   <script>
+    // Récupération du titre de l'article transmis par TiddlyWiki
     const params = new URLSearchParams(window.location.search);
     const tiddlerTitle = params.get("tiddler") || "Article sans titre";
 
+    // Configuration de Giscus
     const script = document.createElement("script");
+
     script.src = "https://giscus.app/client.js";
-    script.setAttribute("data-repo", "Valou-on-her-board/Lafriche-Valouonherboard-commentaires");
-    // Remplacez DATA_REPO_ID et DATA_CATEGORY_ID par les valeurs générées sur giscus.app
-    script.setAttribute("data-repo-id", "R_kgDOV-0yeQ");
-    script.setAttribute("data-category", "commentaires des articles de ma friche");
-    script.setAttribute("data-category-id", "DIC_kwDOV-0yec4DMJiQ");
+
+    script.setAttribute("data-repo",
+      "Valou-on-her-board/Lafriche-Valouonherboard-commentaires");
+
+    script.setAttribute("data-repo-id",
+      "R_kgDOV-0yeQ");
+
+    script.setAttribute("data-category",
+      "commentaires des articles de ma friche");
+
+    script.setAttribute("data-category-id",
+      "DIC_kwDOV-0yec4DMJiQ");
+
+    // Une discussion spécifique par article
     script.setAttribute("data-mapping", "specific");
     script.setAttribute("data-term", tiddlerTitle);
     script.setAttribute("data-strict", "0");
+
+    // Fonctionnalités
     script.setAttribute("data-reactions-enabled", "1");
     script.setAttribute("data-emit-metadata", "0");
     script.setAttribute("data-input-position", "top");
+
+    // Affichage
     script.setAttribute("data-theme", "light");
     script.setAttribute("data-lang", "fr");
+
     script.setAttribute("crossorigin", "anonymous");
     script.async = true;
 
-    document.getElementById("giscus-container").appendChild(script);
+    document
+      .getElementById("giscus-container")
+      .appendChild(script);
   </script>
+
 </body>
 </html>
